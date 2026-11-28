@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安琪儿 | 产品运营 · AI 产品</title>
+  <meta name="description" content="安琪儿，上海理工大学会计专硕在读，本科金融科技。产品运营与 AI 产品方向求职，独立搭建 Coze RAG 财税问答 Agent，4 段实习覆盖产品运营、数据分析与财务。" />
+  <meta name="theme-color" content="#f2f2ee" />
+  <meta property="og:title" content="安琪儿 | 产品运营 · AI 产品" />
+  <meta property="og:description" content="会计专硕在读，本科金融科技。产品运营与 AI 产品方向求职。" />
+  <meta property="og:type" content="profile" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23f2f2ee'/%3E%3Ctext x='50' y='70' font-size='56' font-family='serif' fill='%236f8b98' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f2f2ee;
+      --paper: #fcfcfa;
+      --brand: #5c7b88;
+      --sage: #869c83;
+      --sand: #bcc7bb;
+      --ink: #333a3d;
+      --text-2: #5d6669;
+      --text-3: #98a0a2;
+      --grad: linear-gradient(120deg, #5c7b88 0%, #97ad94 100%);
+      --glass-bg: linear-gradient(145deg, rgba(252,252,250,.95), rgba(252,253,251,.70));
+      --glass-border: rgba(52,66,72,.11);
+      --shadow: 0 8px 32px rgba(52,66,72,.07);
+      --serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "STSong", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); background: var(--bg); color: var(--ink);
+      line-height: 1.75; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--brand); color: #fff; }
+    a { color: inherit; }
+
+    /* ===== 背景：粒子 + 光晕 ===== */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .glow { position: fixed; border-radius: 50%; z-index: 0; pointer-events: none; filter: blur(90px); will-change: transform; }
+    .glow-1 { width: 520px; height: 520px; top: -160px; right: -120px; background: rgba(92, 123, 136, 0.14); }
+    .glow-2 { width: 580px; height: 580px; bottom: -200px; left: -140px; background: rgba(176, 191, 178, 0.20); }
+
+    /* ===== 滚动进度条 ===== */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 2000; background: var(--grad); box-shadow: 0 0 10px rgba(92,123,136,.35); }
+
+    /* ===== 玻璃卡片通用 ===== */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7), var(--shadow);
+    }
+
+    /* ===== 导航 ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 64px;
+      padding: 0 48px; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(246, 246, 242, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid transparent; transition: .3s;
+    }
+    nav.scrolled { background: rgba(246, 246, 242, 0.92); border-bottom-color: var(--glass-border); }
+    .logo { font-family: var(--mono); font-size: .82rem; font-weight: 700; letter-spacing: 3px; }
+    .logo em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 34px; list-style: none; }
+    .nav-links a {
+      position: relative; font-size: .78rem; font-weight: 500; letter-spacing: 1px;
+      color: var(--text-3); text-decoration: none; transition: .3s; padding: 4px 0;
+    }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 1px; background: var(--grad); transition: .3s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after { width: 100%; }
+
+    /* ===== 移动端菜单 ===== */
+    .nav-toggle {
+      display: none; flex-direction: column; justify-content: center; align-items: center;
+      gap: 5px; width: 40px; height: 40px; background: none;
+      border: 1px solid var(--glass-border); border-radius: 8px; cursor: pointer; padding: 0;
+    }
+    .nav-toggle span { display: block; width: 18px; height: 1.5px; background: var(--ink); border-radius: 2px; transition: .3s; }
+    .nav-toggle.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 999;
+      background: rgba(246, 246, 242, 0.97); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: .4s;
+    }
+    .mobile-menu.open { opacity: 1; visibility: visible; }
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+    .mobile-menu a { font-size: 1.25rem; font-weight: 600; color: var(--text-3); text-decoration: none; letter-spacing: 2px; transition: .3s; }
+    .mobile-menu a:hover { color: var(--ink); }
+
+    /* ===== 布局 ===== */
+    main { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 48px; }
+    section { padding: 110px 0; }
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 52px; }
+    .sec-no { font-family: var(--mono); font-size: .72rem; color: var(--brand); letter-spacing: 3px; }
+    .sec-title { font-size: 1.62rem; font-weight: 700; letter-spacing: -.3px; font-family: var(--serif); }
+    .sec-line { flex: 1; height: 1px; background: linear-gradient(to right, var(--glass-border), transparent); }
+
+    /* ===== 占位标记：待填内容统一用这个样式 ===== */
+    .ph {
+      color: var(--brand); background: rgba(92,123,136,.07);
+      border-bottom: 1px dashed rgba(92,123,136,.55); padding: 0 3px; border-radius: 3px;
+    }
+
+    /* ===== HERO ===== */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; position: relative; text-align: center; align-items: center; }
+    .avatar-ring {
+      position: relative; width: 156px; height: 156px; border-radius: 50%; padding: 4px;
+      background: var(--grad); margin-bottom: 36px;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    .avatar-ring::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(92,123,136,.22); animation: ringPulse 3s ease-out infinite; }
+    .avatar-fallback {
+      position: absolute; inset: 4px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #eef3f4, #dbe5e6);
+      font-family: var(--serif); font-size: 3.6rem; color: var(--brand); letter-spacing: 2px;
+    }
+    .avatar { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 3px solid var(--paper); display: block; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; border-radius: 100px;
+      font-size: .82rem; letter-spacing: 2px; color: var(--brand);
+      margin-bottom: 30px;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 10px var(--brand); animation: blink 2s infinite; }
+    .hero-name {
+      font-size: clamp(3.2rem, 9vw, 5.6rem); font-weight: 900; line-height: 1.08;
+      letter-spacing: 2px; margin-bottom: 26px; font-family: var(--serif);
+      text-shadow: 0 0 60px rgba(177, 63, 38, 0.14);
+    }
+    .hero-name .accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title {
+      font-size: clamp(.95rem, 2vw, 1.1rem); font-weight: 300; color: var(--text-2);
+      width: 100%; max-width: 660px; min-height: 1.9em; margin-bottom: 40px; padding: 0 26px;
+    }
+    .hero-title .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--brand); vertical-align: -.15em; margin-left: 2px; animation: blink 1s infinite; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-bottom: 36px; }
+    .hero-meta-item { display: flex; align-items: center; gap: 9px; font-size: .82rem; color: var(--text-3); }
+    .hero-meta-item svg { width: 16px; height: 16px; stroke: var(--brand); stroke-width: 1.5; fill: none; flex-shrink: 0; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; max-width: 680px; padding: 0 8px; }
+    .hero-tag {
+      font-family: var(--mono); font-size: .68rem; letter-spacing: 1px; padding: 6px 14px;
+      border-radius: 100px; border: 1px solid var(--glass-border); color: var(--text-3);
+      background: rgba(52,66,72,.02); transition: .3s;
+    }
+    .hero-tag:hover { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 16px rgba(92,123,136,.12); }
+    .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--text-3); font-size: .66rem; letter-spacing: 2px; }
+    .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--brand), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+
+    /* ===== 关于 / Bento ===== */
+    .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+    .about-text { display: flex; flex-direction: column; gap: 18px; font-size: .94rem; color: var(--text-2); line-height: 1.95; }
+    .about-text strong { color: var(--ink); font-weight: 600; }
+    .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bento-card { position: relative; overflow: hidden; border-radius: 18px; padding: 30px 26px; transition: .4s; }
+    .bento-card::after { content: ''; position: absolute; top: -40%; right: -40%; width: 80%; height: 80%; background: radial-gradient(circle, rgba(176,191,178,.16), transparent 70%); pointer-events: none; }
+    .bento-card:hover { transform: translateY(-4px); border-color: rgba(92,123,136,.32); box-shadow: 0 16px 40px rgba(52,66,72,.12); }
+    .bento-card.big { grid-column: 1 / -1; display: flex; align-items: center; gap: 24px; padding: 26px 30px; }
+    .bento-card.big .stat-num { font-size: 2.6rem; }
+    .bento-card.wide { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 30px; }
+    .bento-card.wide .stat-num { font-size: 1.5rem; margin-bottom: 0; }
+    .bento-card.wide .stat-label { text-align: right; }
+    .stat-num { font-size: 1.6rem; font-weight: 800; letter-spacing: -.5px; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; font-family: var(--mono); white-space: nowrap; }
+    .stat-label { font-size: .74rem; color: var(--text-3); letter-spacing: .5px; line-height: 1.6; }
+
+    /* ===== 实习经历 ===== */
+    .timeline { position: relative; padding-left: 48px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(to bottom, var(--brand), rgba(52,66,72,.05)); }
+    .exp { position: relative; padding-bottom: 60px; }
+    .exp:last-child { padding-bottom: 0; }
+    .exp::before {
+      content: ''; position: absolute; left: -48px; top: 10px; width: 15px; height: 15px;
+      border-radius: 50%; background: var(--bg); border: 1px solid var(--brand);
+      box-shadow: 0 0 0 4px rgba(92,123,136,.10), 0 0 14px rgba(92,123,136,.28);
+    }
+    .exp-body { padding: 30px 34px; border-radius: 18px; transition: .4s; }
+    .exp-body:hover { border-color: rgba(92,123,136,.28); transform: translateX(6px); box-shadow: 0 12px 36px rgba(52,66,72,.1); }
+    .exp-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .exp-name { font-size: 1.1rem; font-weight: 600; }
+    .exp-date { font-family: var(--mono); font-size: .72rem; color: var(--text-3); letter-spacing: 1px; white-space: nowrap; }
+    .exp-role { font-size: .82rem; color: var(--brand); font-weight: 500; margin-bottom: 16px; }
+    .exp-details { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .exp-details li { position: relative; padding-left: 18px; font-size: .88rem; color: var(--text-2); line-height: 1.85; }
+    .exp-details li::before { content: ''; position: absolute; left: 0; top: 13px; width: 6px; height: 1px; background: linear-gradient(to right, var(--brand), transparent); }
+    .exp-details strong { color: var(--ink); font-weight: 600; }
+
+    /* ===== 项目经历 ===== */
+    .projects { display: flex; flex-direction: column; gap: 28px; }
+    .proj { position: relative; padding: 36px 40px; border-radius: 20px; overflow: hidden; transition: transform .25s ease, box-shadow .4s ease, border-color .4s ease; will-change: transform; }
+    .proj::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--grad); opacity: 0; transition: .3s; }
+    .proj:hover::before { opacity: 1; }
+    .proj::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: .4s;
+      background: radial-gradient(360px at var(--mx, 50%) var(--my, 50%), rgba(92,123,136,.07), transparent 70%);
+    }
+    .proj:hover::after { opacity: 1; }
+    .proj:hover { border-color: rgba(92,123,136,.28); box-shadow: 0 20px 50px rgba(52,66,72,.13); }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+    .proj-no { font-family: var(--mono); font-size: .7rem; color: var(--brand); letter-spacing: 3px; }
+    .proj-title { font-size: 1.24rem; font-weight: 700; letter-spacing: -.2px; margin: 2px 0 8px; }
+    .proj-meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: .78rem; color: var(--text-3); }
+    .proj-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .proj-meta svg { width: 13px; height: 13px; stroke: var(--sage); stroke-width: 1.5; fill: none; }
+    .proj ul { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 20px; }
+    .proj li { position: relative; padding-left: 20px; font-size: .89rem; color: var(--text-2); line-height: 1.88; }
+    .proj li::before { content: '▸'; position: absolute; left: 0; top: 2px; color: var(--sage); font-size: .72rem; }
+    .proj li strong { color: var(--ink); font-weight: 600; }
+    .proj-result {
+      margin-top: 20px; padding: 13px 20px; border-radius: 10px;
+      background: rgba(92,123,136,.05); border: 1px solid rgba(92,123,136,.16);
+      border-left: 3px solid var(--brand); font-size: .86rem; color: var(--ink);
+    }
+    .proj-result strong { color: var(--brand); font-weight: 600; }
+
+    /* ===== 教育 ===== */
+    .edu-grid { display: flex; flex-direction: column; gap: 28px; }
+    .edu { padding: 34px 40px; border-radius: 18px; transition: .4s; }
+    .edu:hover { border-color: rgba(134,156,131,.35); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(52,66,72,.12); }
+    .edu-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+    .edu-school { font-size: 1.06rem; font-weight: 600; }
+    .edu-tag { font-size: .7rem; color: var(--text-3); font-weight: 400; margin-left: 10px; }
+    .edu-date { font-family: var(--mono); font-size: .72rem; color: var(--text-3); letter-spacing: 1px; }
+    .edu-major { font-size: .84rem; color: var(--brand); font-weight: 500; margin: 6px 0 16px; }
+    .edu-details { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .edu-details li { font-size: .85rem; color: var(--text-2); line-height: 1.85; }
+    .edu-details .label { color: var(--text-3); font-size: .72rem; letter-spacing: 1px; font-weight: 600; margin-right: 8px; }
+
+    /* ===== 技能 ===== */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .skill { padding: 32px; border-radius: 18px; transition: .4s; text-align: center; }
+    .skill:hover { border-color: rgba(134,156,131,.35); transform: translateY(-4px); box-shadow: 0 16px 36px rgba(52,66,72,.12); }
+    .skill-icon {
+      width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 20px;
+      background: linear-gradient(145deg, rgba(92,123,136,.09), rgba(186,197,183,.16));
+      border: 1px solid rgba(92,123,136,.18);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .skill-icon svg { width: 18px; height: 18px; stroke: var(--brand); stroke-width: 1.5; fill: none; }
+    .skill-title { font-size: .95rem; font-weight: 600; margin-bottom: 16px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .skill-tag {
+      font-size: .74rem; padding: 5px 14px; border-radius: 100px;
+      background: rgba(52,66,72,.03); border: 1px solid var(--glass-border);
+      color: var(--text-2); transition: .3s; white-space: nowrap;
+    }
+    .skill-tag:hover { border-color: var(--brand); color: var(--brand); background: rgba(92,123,136,.05); }
+    .skill.lang { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 28px 32px; text-align: center; }
+    .skill.lang .skill-icon { margin-bottom: 0; }
+    .skill.lang .skill-title { margin-bottom: 0; }
+
+    /* ===== 联系 ===== */
+    .contact { text-align: center; padding-bottom: 150px; }
+    .contact .sec-head { justify-content: flex-start; }
+    .contact-title { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: 0; margin-bottom: 16px; font-family: var(--serif); }
+    .contact-title .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .contact-sub { font-size: .95rem; color: var(--text-2); max-width: 480px; margin: 0 auto 48px; }
+    .contact-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 36px; border-radius: 100px; font-size: .86rem; font-weight: 500;
+      text-decoration: none; transition: .4s; cursor: pointer;
+    }
+    .btn svg { width: 16px; height: 16px; stroke-width: 1.5; fill: none; }
+    .btn.primary { background: var(--grad); color: #fff; border: none; }
+    .btn.primary svg { stroke: #fff; }
+    .btn.primary::after {
+      content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: skewX(-20deg); transition: left .6s;
+    }
+    .btn.primary:hover::after { left: 160%; }
+    .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(92,123,136,.3); }
+    .btn.ghost { background: rgba(52,66,72,.02); color: var(--ink); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .btn.ghost svg { stroke: var(--ink); }
+    .btn.ghost:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); box-shadow: 0 0 24px rgba(92,123,136,.14); }
+    .btn.ghost:hover svg { stroke: var(--brand); }
+
+    /* ===== 页脚 ===== */
+    footer {
+      position: relative; z-index: 1; padding: 30px 48px; border-top: 1px solid var(--glass-border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .72rem; color: var(--text-3); letter-spacing: .5px;
+    }
+    footer .mono { font-family: var(--mono); }
+
+    /* ===== 动画 ===== */
+    @keyframes scrollPulse { 0%, 100% { opacity: .3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.25); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes breathe { 0%, 100% { box-shadow: 0 0 20px rgba(92,123,136,.16); } 50% { box-shadow: 0 0 44px rgba(92,123,136,.3); } }
+    @keyframes ringPulse { 0% { transform: scale(.9); opacity: .8; } 100% { transform: scale(1.25); opacity: 0; } }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 1024px) {
+      nav { padding: 0 36px; } main { padding: 0 36px; } footer { padding: 28px 36px; }
+      .nav-links { gap: 26px; } .nav-links a { font-size: .72rem; }
+      section { padding: 90px 0; } .about { gap: 44px; } .proj { padding: 30px 32px; }
+      .edu { padding: 28px 32px; } .skill { padding: 26px; }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; } main { padding: 0 24px; } footer { padding: 26px 24px; }
+      .about { grid-template-columns: 1fr; gap: 40px; }
+      .skills { grid-template-columns: 1fr 1fr; }
+      section { padding: 80px 0; } .sec-title { font-size: 1.42rem; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 16px; height: 56px; }
+      .nav-links { display: none; } .nav-toggle { display: flex; }
+      .mobile-menu { top: 56px; }
+      main { padding: 0 16px; }
+      footer { padding: 24px 16px; flex-direction: column; gap: 8px; text-align: center; }
+      section { padding: 64px 0; }
+      .sec-head { margin-bottom: 36px; gap: 10px; } .sec-title { font-size: 1.28rem; }
+      .hero { min-height: 100svh; padding-top: 56px; }
+      .avatar-ring { width: 120px; height: 120px; margin-bottom: 28px; }
+      .avatar-fallback { font-size: 2.8rem; }
+      .hero-badge { font-size: .66rem; margin-bottom: 22px; padding: 8px 14px; letter-spacing: 0; max-width: calc(100% - 24px); line-height: 1.6; }
+      .hero-name { letter-spacing: 1px; margin-bottom: 20px; font-size: 2.9rem; }
+      .hero-title { font-size: .88rem; margin-bottom: 30px; }
+      .hero-meta { flex-direction: column; gap: 13px; }
+      .hero-meta-item { font-size: .78rem; justify-content: center; }
+      .hero-tags { gap: 8px; } .hero-tag { font-size: .62rem; padding: 5px 11px; }
+      .hero-scroll { bottom: 26px; } .scroll-line { height: 34px; }
+      .about-text { font-size: .88rem; }
+      .bento { gap: 12px; } .bento-card { padding: 22px 18px; border-radius: 14px; }
+      .bento-card.wide { padding: 16px 20px; } .bento-card.wide .stat-num { font-size: 1.2rem; }
+      .bento-card.big { padding: 20px 18px; gap: 16px; } .bento-card.big .stat-num { font-size: 2rem; }
+      .stat-num { font-size: 1.5rem; }
+      .timeline { padding-left: 30px; }
+      .exp::before { left: -30px; width: 13px; height: 13px; }
+      .exp-body { padding: 22px 20px; border-radius: 14px; }
+      .exp-body:hover { transform: none; }
+      .exp-head { flex-direction: column; gap: 4px; }
+      .exp-name { font-size: 1rem; } .exp-date { font-size: .68rem; }
+      .exp-details li { font-size: .83rem; padding-left: 14px; }
+      .proj { padding: 24px 22px; border-radius: 16px; }
+      .proj-title { font-size: 1.06rem; }
+      .proj li { font-size: .84rem; padding-left: 16px; }
+      .proj-result { font-size: .82rem; padding: 12px 16px; }
+      .edu { padding: 22px; border-radius: 14px; }
+      .edu-school { font-size: .95rem; } .edu-tag { display: block; margin-left: 0; margin-top: 2px; }
+      .edu-date { font-size: .68rem; } .edu-details li { font-size: .8rem; }
+      .skills { grid-template-columns: 1fr; gap: 16px; }
+      .skill { padding: 22px; border-radius: 14px; }
+      .skill-tag { font-size: .72rem; padding: 4px 12px; }
+      .contact { padding-bottom: 100px; }
+      .contact-sub { font-size: .88rem; margin-bottom: 32px; padding: 0 10px; }
+      .contact-btns { flex-direction: column; align-items: stretch; padding: 0 10px; }
+      .btn { justify-content: center; min-height: 48px; }
+    }
+    @media (max-width: 375px) {
+      nav { padding: 0 12px; } main { padding: 0 12px; } footer { padding: 20px 12px; }
+      .avatar-ring { width: 100px; height: 100px; margin-bottom: 22px; }
+      .avatar-fallback { font-size: 2.3rem; }
+      .hero-name { font-size: 2.4rem; } .hero-title { font-size: .84rem; }
+      section { padding: 48px 0; } .sec-title { font-size: 1.16rem; }
+      .bento-card { padding: 18px 14px; } .stat-num { font-size: 1.35rem; }
+      .proj { padding: 20px 16px; } .proj-title { font-size: 1rem; }
+      .proj li { font-size: .8rem; }
+      .btn { font-size: .82rem; padding: 12px 22px; }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .bento-card:hover, .exp-body:hover, .proj:hover, .edu:hover, .skill:hover,
+      .btn.primary:hover, .btn.ghost:hover { transform: none; }
+      .nav-toggle { width: 44px; height: 44px; }
+      .skill-tag { padding: 7px 15px; font-size: .76rem; }
+      .mobile-menu a { font-size: 1.2rem; padding: 8px 16px; }
+      .proj:hover::after { opacity: 0; }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero { min-height: auto; padding-top: 80px; padding-bottom: 40px; }
+      .hero-scroll { display: none; } section { padding: 48px 0; }
+    }
+    @media print {
+      #particles, .glow, .scroll-progress, .hero-scroll, .nav-toggle, .mobile-menu, nav { display: none; }
+      body { background: #fff; color: #111; }
+      section { padding: 24px 0; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+      main { max-width: 100%; padding: 0 24px; }
+      .hero { min-height: auto; padding-top: 24px; }
+      .glass { background: #fff; border-color: #ddd; backdrop-filter: none; box-shadow: none; }
+      .hero-name .accent, .contact-title .grad, .stat-num, .logo em { -webkit-text-fill-color: #333; }
+      .btn { border: 1px solid #ccc; color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <div class="glow glow-1" id="glow1"></div>
+  <div class="glow glow-2" id="glow2"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav id="navbar">
+    <div class="logo">AQE<em>.</em></div>
+    <ul class="nav-links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#education">教育</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#education">教育</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="avatar-ring">
+        <div class="avatar-fallback">安</div>
+        <img class="avatar" src="photo.jpg" alt="安琪儿的个人照片" onerror="this.style.display='none'" />
+      </div>
+      <div class="hero-badge glass"><span class="dot"></span>产品运营 / AI 产品 / 数据分析 · 求职中</div>
+      <h1 class="hero-name">安琪儿<span class="accent">.</span></h1>
+      <p class="hero-title"><span id="typewriter"></span><span class="cursor"></span></p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>上海</span>
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>2505379348@qq.com</span>
+        </div>
+        <div class="hero-meta-item">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>每周 5 天 · 实习 6 个月以上</span>
+        </div>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag">指标归因</span><span class="hero-tag">SQL</span><span class="hero-tag">AB 实验</span>
+        <span class="hero-tag">Prompt 设计</span><span class="hero-tag">RAG 部署</span><span class="hero-tag">Agent 工作流</span>
+      </div>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        <span>向下滚动</span>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about">
+      <div class="sec-head reveal">
+        <span class="sec-no">01</span>
+        <h2 class="sec-title">关于我</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="about">
+        <div class="about-text reveal">
+          <p>我是安琪儿，<strong>上海理工大学</strong>会计专硕在读，2028 年 6 月毕业，本科就读于<strong>上海立信会计金融学院</strong>金融科技专业。</p>
+          <p>在<strong>得物 App</strong> 独立负责首页与品牌频道的需求运营，从 0 搭建需求池并跑通「收集—判断—PRD—排期—验收」全流程，<strong>12 个需求</strong>上线，平均流转周期由 14 天缩短至 9 天；维护日/周指标看板，完成 <strong>20+ 次指标异动归因</strong>，榜单改版实验组 CTR 提升 <strong>11%</strong>。</p>
+          <p>在<strong>上海云砺信息科技（票易通）</strong>参与财税客服智能体从 0 搭建，负责提示词迭代、RAG 部署与金标评测集建设，独立接待率由 <strong>50% 提升至 65%</strong>、回复时长缩短 20%，并按「检索—提示词—工具—路由」四层定位 badcase 根因。</p>
+          <p>在<strong>蔚来（乐道 ONVO）</strong>负责竞品与市场数据分析，追踪 Model Y、理想 L6 等 5 款核心竞品，产出 8 份竞品报告与 6 份增长复盘，其中 <strong>3 项结论被纳入营销与增长策略</strong>。</p>
+          <p>更早在<strong>上海东洲资产评估</strong>处理 30+ 家企业财务数据，统一科目口径并沉淀 3 套标准化报告模板。业余独立完成 Coze 平台财税问答 Agent 的搭建，覆盖 Prompt 设计、知识库构建、合规拒答与评测调优。</p>
+        </div>
+        <div class="bento reveal">
+          <div class="bento-card glass big">
+            <div class="stat-num">4</div>
+            <div class="stat-label" style="font-size:.85rem;">段实习 · 得物 / 云砺 / 蔚来 / 东洲</div>
+          </div>
+          <div class="bento-card glass">
+            <div class="stat-num">12</div>
+            <div class="stat-label">得物 · 需求推动上线</div>
+          </div>
+          <div class="bento-card glass">
+            <div class="stat-num">65%</div>
+            <div class="stat-label" style="font-size:.72rem;">票易通客服智能体<br>独立接待率 50%-65%</div>
+          </div>
+          <div class="bento-card glass wide">
+            <div class="stat-num" style="font-size:1.4rem;">个人荣誉</div>
+            <div class="stat-label" style="text-align:left;font-size:.68rem;">2025 届上海市优秀毕业生 · 校级优秀学生奖学金 · 优秀学生 · 国家励志奖学金</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实习经历 -->
+    <section id="experience">
+      <div class="sec-head reveal">
+        <span class="sec-no">02</span>
+        <h2 class="sec-title">实习经历</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="exp reveal">
+          <div class="exp-body glass">
+            <div class="exp-head">
+              <h3 class="exp-name">得物 App（上海识装信息科技有限公司）</h3>
+              <span class="exp-date">2026.07 - 2026.10</span>
+            </div>
+            <div class="exp-role">产品运营实习生 · 首页 & 频道方向</div>
+            <ul class="exp-details">
+              <li><strong>需求全流程与机制沉淀：</strong>从 0 搭建需求池，跑通「收集—价值判断—PRD—排期—验收」全流程，推动 <strong>12 个需求上线</strong>，平均流转周期由 14 天缩短至 9 天（<strong>-36%</strong>）；沉淀 <strong>2 份 SOP</strong> 与答疑文档，成为新人上手与跨团队对接的标准材料。</li>
+              <li><strong>数据监控与实验评估：</strong>维护首页核心模块日/周指标看板，输出周报与专项复盘 <strong>16 份</strong>，完成 <strong>20+ 次指标异动归因</strong>；参与 3 组 AB 实验设计与评估，榜单改版实验组 <strong>CTR 提升 11%</strong> 并推动全量，频道回访率提升 8%。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp reveal">
+          <div class="exp-body glass">
+            <div class="exp-head">
+              <h3 class="exp-name">上海云砺信息科技（票易通）</h3>
+              <span class="exp-date">2025.04 - 2025.06</span>
+            </div>
+            <div class="exp-role">AI 产品实习生 · 财税 SaaS · 客服智能体</div>
+            <ul class="exp-details">
+              <li><strong>智能体产品功能设计与落地：</strong>参与客服智能体<strong>从 0 搭建</strong>，围绕开票失败、红冲失败等高频场景设计工作流，完成提示词迭代与 RAG 部署上线，独立接待率由 <strong>50% 提升至 65%</strong>、回复时长缩短 <strong>20%</strong>；同步搭建<strong>金标评测集</strong>，配合自动化 harness 跑批，定义幻觉率、工具调用正确率等指标，实现版本回归与变更前后对比。</li>
+              <li><strong>产品数据监测与迭代：</strong>按「检索—提示词—工具—路由」<strong>四层定位 badcase 根因</strong>，针对性调整 chunk/topK、prompt、tool schema 与路由规则；沉淀发票开具、红冲等业务规则，转化为智能体的判断逻辑。</li>
+              <li><strong>数据监测：</strong>搭建核心指标日/周监测与 <strong>Power BI 周报</strong>，定位咨询量波动与准确率下降的根因，为迭代提供数据依据。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp reveal">
+          <div class="exp-body glass">
+            <div class="exp-head">
+              <h3 class="exp-name">NIO 蔚来（乐道 ONVO）</h3>
+              <span class="exp-date">2024.12 - 2025.03</span>
+            </div>
+            <div class="exp-role">市场与数据分析实习生</div>
+            <ul class="exp-details">
+              <li><strong>市场与竞品洞察：</strong>追踪 Model Y、理想 L6、问界 M7 等 <strong>5 款核心竞品</strong>，建立定价、配置、销量、营销动作的周度对比机制，输出竞品报告 <strong>8 份</strong>；L90 上市前预研中 <strong>3 项结论被纳入营销与增长策略</strong>。</li>
+              <li><strong>数据分析与增长归因：</strong>产出增长策略分析与专题复盘 <strong>6 份</strong>，推动 3 项优化落地；沉淀检索与归纳类提示词模板，竞品调研与报告初稿产出效率提升约 <strong>30%</strong>。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp reveal">
+          <div class="exp-body glass">
+            <div class="exp-head">
+              <h3 class="exp-name">上海东洲资产评估</h3>
+              <span class="exp-date">2024.09 - 2024.12</span>
+            </div>
+            <div class="exp-role">资产评估助理</div>
+            <ul class="exp-details">
+              <li><strong>财务数据处理与报告模板化：</strong>处理 <strong>30+ 家企业</strong>财务原始数据，用 Excel 完成校验、清洗、合并与异常值排查，统一科目口径支撑估值测算；产出 <strong>3 套标准化报告模板</strong>并被组内复用。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 项目经历 -->
+    <section id="projects">
+      <div class="sec-head reveal">
+        <span class="sec-no">03</span>
+        <h2 class="sec-title">项目经历</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="projects">
+        <div class="proj glass tilt reveal">
+          <div class="proj-top">
+            <span class="proj-no">PROJECT / 01</span>
+            <span class="proj-meta">
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>持续迭代中</span>
+              <span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>独立完成</span>
+            </span>
+          </div>
+          <h3 class="proj-title"><a href="https://www.coze.cn/s/8vkE9qlwRY0" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--brand);">财税问答 Agent（Coze · RAG）<span style="color:var(--brand);font-size:.85em;"> ↗</span></a></h3>
+          <ul>
+            <li><strong>知识库与检索：</strong>整理 <strong>60 余条财税条目</strong>，按条款与操作步骤切块并标注适用范围；对比 3 组相似度阈值与返回条数组合，选取合格率与召回均可接受的参数，回答强制附出处、检索不到依据直接说明未查到。</li>
+            <li><strong>金标评测集：</strong>从零搭建 <strong>120 条带标准答案的评测集</strong>，样本取自真实财税问题与错答案例，按高频、边界模糊、应拒答、多轮追问四类分层，逐条写明判定规则。</li>
+            <li><strong>自动化跑批与迭代：</strong>用脚本按题库批量调用 Agent，记录每轮输入输出、命中知识片段、耗时与 token，一次全量约 40 分钟，自动生成通过率报表与失败清单；按知识缺失、召回未命中、提示词约束不足、拒答过度四类归因迭代。</li>
+          </ul>
+          <div class="proj-result">▸ 全量通过率由 <strong>68% 提升至 89%</strong>，拒答准确率由 <strong>72% 提升至 95%</strong></div>
+        </div>
+
+        <div class="proj glass tilt reveal">
+          <div class="proj-top">
+            <span class="proj-no">PROJECT / 02</span>
+            <span class="proj-meta">
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2023.07 - 2024.05</span>
+              <span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>项目负责人</span>
+            </span>
+          </div>
+          <h3 class="proj-title">O2O 迁寻智能搬家助手</h3>
+          <ul>
+            <li><strong>用户调研与产品定义：</strong>带队完成 <strong>500+ 用户需求调研</strong>，提炼搬家场景核心痛点，定义产品功能框架与差异化服务策略（SWOT 竞品分析）。</li>
+            <li><strong>Axure 交互原型：</strong>使用 <strong>Axure 独立完成产品全流程交互原型</strong>，覆盖核心页面与跳转逻辑，作为团队演示与方案迭代的统一依据。</li>
+            <li><strong>商业方案与路演：</strong>整合 <strong>30+ 合作商资源</strong>，撰写 <strong>3.6 万字商业计划书</strong>并完成路演答辩。</li>
+          </ul>
+          <div class="proj-result">▸ <strong>获「互联网+」大学生创新创业大赛一等奖（前 5%）</strong></div>
+        </div>
+
+        <div class="proj glass tilt reveal">
+          <div class="proj-top">
+            <span class="proj-no">PROJECT / 03</span>
+            <span class="proj-meta">
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2024.01 - 2024.09</span>
+              <span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>项目负责人</span>
+            </span>
+          </div>
+          <h3 class="proj-title">AI 供应链金融风控产品方案</h3>
+          <ul>
+            <li><strong>产品流程设计：</strong>设计基于 AI 的供应链金融风控产品方案，明确<strong>「贷前准入—贷中监控—贷后预警」全流程</strong>，输出功能模块与业务规则。</li>
+            <li><strong>Python 数据建模：</strong>运用 <strong>Python 完成企业多维数据清洗与分析</strong>，构建<strong>动态信用评分模型</strong>，为准入与预警环节提供量化依据。</li>
+            <li><strong>资源整合与路演：</strong>整合银行与科技公司资源完成方案设计，并主导路演答辩。</li>
+          </ul>
+          <div class="proj-result">▸ <strong>获工商银行杯全国大学生金融科技创新大赛特等奖（前 5%）</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education">
+      <div class="sec-head reveal">
+        <span class="sec-no">04</span>
+        <h2 class="sec-title">教育背景</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu glass reveal">
+          <div class="edu-head">
+            <h3 class="edu-school">上海理工大学<span class="edu-tag">省部共建高校</span></h3>
+            <span class="edu-date">2026.09 - 2028.06</span>
+          </div>
+          <div class="edu-major">会计专硕（全日制）| 2028 年 6 月毕业</div>
+          <ul class="edu-details">
+            <li><span class="label">荣誉</span>校级特等奖学金</li>
+          </ul>
+        </div>
+        <div class="edu glass reveal">
+          <div class="edu-head">
+            <h3 class="edu-school">上海立信会计金融学院</h3>
+            <span class="edu-date">2021.09 - 2025.06</span>
+          </div>
+          <div class="edu-major">金融科技 | 本科</div>
+          <ul class="edu-details">
+            <li><span class="label">排名</span>全系排名 22/206（Top 10%）</li>
+            <li><span class="label">GPA</span>3.4 / 4.0</li>
+            <li><span class="label">课程</span>金融学（96）、风险管理与金融机构（95）、监管科技框架（90）、数字货币导论（95）、量化投资策略与技术（90）</li>
+            <li><span class="label">获奖</span>2025 届上海市优秀毕业生、2024 年度优秀学生、中国国际"互联网+"大学生创新创业大赛一等奖、工商银行杯全国大学生金融科技创新大赛特等奖（全校仅 5 人）、连续三年获校级优秀学生奖学金</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills">
+      <div class="sec-head reveal">
+        <span class="sec-no">05</span>
+        <h2 class="sec-title">专业技能</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="skills">
+        <div class="skill glass reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <h3 class="skill-title">AI 与 Agent</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Prompt 设计</span><span class="skill-tag">RAG</span><span class="skill-tag">Agent 工作流</span>
+            <span class="skill-tag">评测集构建</span><span class="skill-tag">badcase 复盘</span><span class="skill-tag">财税 SaaS</span>
+          </div>
+        </div>
+        <div class="skill glass reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <h3 class="skill-title">数据分析</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">SQL 基础取数</span><span class="skill-tag">Python 数据处理（AI 辅助）</span>
+            <span class="skill-tag">Excel 高阶函数 / 透视表</span><span class="skill-tag">Power BI</span><span class="skill-tag">A/B 实验</span>
+          </div>
+        </div>
+        <div class="skill glass reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <h3 class="skill-title">产品能力</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">需求调研</span><span class="skill-tag">用户画像</span><span class="skill-tag">流程梳理</span>
+            <span class="skill-tag">PRD</span><span class="skill-tag">Axure</span><span class="skill-tag">跨部门协作</span>
+          </div>
+        </div>
+        <div class="skill glass reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M5 6h14M5 12h14M5 18h14"/></svg></div>
+          <h3 class="skill-title">财务业务</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">费用报销</span><span class="skill-tag">发票查验</span><span class="skill-tag">开票红冲</span>
+            <span class="skill-tag">纳税申报</span><span class="skill-tag">应收应付对账</span>
+            <span class="skill-tag">核算 / 资金 / FP&A 基础</span><span class="skill-tag">了解 SAP / 金蝶</span>
+          </div>
+        </div>
+        <div class="skill glass reveal lang">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <h3 class="skill-title">语言与证书</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">CET-6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="contact">
+      <div class="sec-head reveal">
+        <span class="sec-no">06</span>
+        <h2 class="sec-title">联系我</h2>
+        <div class="sec-line"></div>
+      </div>
+      <h3 class="contact-title reveal">期待与你<span class="grad">同行</span></h3>
+      <p class="contact-sub reveal">机会是留给有准备的人</p>
+      <div class="contact-btns reveal">
+        <a class="btn primary" href="mailto:2505379348@qq.com">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          2505379348@qq.com
+        </a>
+        <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          查看简历 PDF
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 安琪儿 · 上海</span>
+  </footer>
+
+  <script>
+    /* ===== 灰调粒子背景 ===== */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], mouse = { x: -9999, y: -9999 };
+    const COLORS = ['92,123,136', '134,156,131'];
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      const count = W < 640 ? 34 : W < 1024 ? 56 : 80;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.32, vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.7 + 0.6,
+        c: COLORS[Math.random() < 0.7 ? 0 : 1]
+      }));
+    }
+    function drawParticles() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + p.c + ',0.38)';
+        ctx.fill();
+      }
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < 110) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = 'rgba(92,123,136,' + (0.09 * (1 - d / 110)) + ')';
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+        const dx = a.x - mouse.x, dy = a.y - mouse.y, d = Math.hypot(dx, dy);
+        if (d < 160) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = 'rgba(134,156,131,' + (0.2 * (1 - d / 160)) + ')';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    resize();
+    drawParticles();
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+    /* ===== 滚动进度条 + 导航状态 + 视差 ===== */
+    const progress = document.getElementById('scrollProgress');
+    const navbar = document.getElementById('navbar');
+    const glow1 = document.getElementById('glow1'), glow2 = document.getElementById('glow2');
+    function onScroll() {
+      const st = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (h > 0 ? (st / h) * 100 : 0) + '%';
+      navbar.classList.toggle('scrolled', st > 50);
+      glow1.style.transform = 'translateY(' + st * 0.15 + 'px)';
+      glow2.style.transform = 'translateY(' + (-st * 0.12) + 'px)';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ===== 移动端菜单 ===== */
+    const navToggle = document.getElementById('navToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navToggle.classList.remove('active');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 640) {
+        navToggle.classList.remove('active');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* ===== 滚动显现 + 导航高亮 + 数字动画 ===== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section').forEach(s => sectionObserver.observe(s));
+
+    /* ===== 3D tilt 卡片 ===== */
+    const hoverOk = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (hoverOk) {
+      document.querySelectorAll('.tilt').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          const rx = ((y / r.height) - 0.5) * -6;
+          const ry = ((x / r.width) - 0.5) * 6;
+          card.style.transform = 'perspective(1000px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    /* ===== 打字机 ===== */
+    const phrases = [
+      '商科背景的产品人，习惯把用户反馈跑成可上线的需求，用指标验证每一次判断。',
+      'C 端产品运营（得物）· AI 产品（云砺）· 市场与数据分析（蔚来）三段核心实习实践。'
+    ];
+    const typeEl = document.getElementById('typewriter');
+    let pi = 0, ci = 0, deleting = false;
+    function type() {
+      const phrase = phrases[pi];
+      ci += deleting ? -1 : 1;
+      typeEl.textContent = phrase.slice(0, ci);
+      let delay = deleting ? 30 : 70;
+      if (!deleting && ci === phrase.length) { delay = 2400; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 420; }
+      setTimeout(type, delay);
+    }
+    type();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
