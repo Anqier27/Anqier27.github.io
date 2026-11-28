@@ -32,7 +32,6 @@
       --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, "Courier New", monospace;
     }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans); background: var(--bg); color: var(--ink);
       line-height: 1.75; overflow-x: hidden; -webkit-font-smoothing: antialiased;
@@ -849,6 +848,14 @@
         mobileMenu.classList.remove('open');
         document.body.style.overflow = '';
       }
+    });
+
+    /* ===== 导航锚点点击平滑滚动（滚轮滚动交给合成器，避免主线程卡顿） ===== */
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
     });
 
     /* ===== 滚动显现 + 导航高亮 + 数字动画 ===== */
