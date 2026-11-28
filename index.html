@@ -224,6 +224,14 @@
       border-left: 3px solid var(--brand); font-size: .86rem; color: var(--ink);
     }
     .proj-result strong { color: var(--brand); font-weight: 600; }
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+      padding: 7px 16px; border-radius: 100px; font-family: var(--mono);
+      font-size: .74rem; letter-spacing: 1px; color: var(--brand);
+      border: 1px solid rgba(92,123,136,.35); background: rgba(92,123,136,.07);
+      text-decoration: none; transition: .3s;
+    }
+    .proj-link:hover { background: var(--brand); color: #fff; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(92,123,136,.25); }
 
     /* ===== 教育 ===== */
     .edu-grid { display: flex; flex-direction: column; gap: 28px; }
@@ -631,7 +639,8 @@
               <span><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>独立完成</span>
             </span>
           </div>
-          <h3 class="proj-title"><a href="https://www.coze.cn/s/8vkE9qlwRY0" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dashed var(--brand);">财税问答 Agent（Coze · RAG）<span style="color:var(--brand);font-size:.85em;"> ↗</span></a></h3>
+          <h3 class="proj-title"><a href="https://www.coze.cn/s/8vkE9qlwRY0" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:none;border-bottom:1px solid rgba(92,123,136,.45);">财税问答 Agent（Coze · RAG）<span style="color:var(--brand);font-size:.85em;"> ↗</span></a></h3>
+          <a class="proj-link" href="https://www.coze.cn/s/8vkE9qlwRY0" target="_blank" rel="noopener">点击查看作品 ↗</a>
           <ul>
             <li><strong>知识库与检索：</strong>整理 <strong>60 余条财税条目</strong>，按条款与操作步骤切块并标注适用范围；对比 3 组相似度阈值与返回条数组合，选取合格率与召回均可接受的参数，回答强制附出处、检索不到依据直接说明未查到。</li>
             <li><strong>金标评测集：</strong>从零搭建 <strong>120 条带标准答案的评测集</strong>，样本取自真实财税问题与错答案例，按高频、边界模糊、应拒答、多轮追问四类分层，逐条写明判定规则。</li>
