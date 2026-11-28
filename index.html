@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>安琪儿 | 产品运营 · AI 产品</title>
-  <meta name="description" content="安琪儿，上海理工大学会计专硕在读，本科金融科技。产品运营与 AI 产品方向求职，独立搭建 Coze RAG 财税问答 Agent，4 段实习覆盖产品运营、数据分析与财务。" />
+  <title>安琪儿 | 财税业务 · 数据分析 · AI 落地</title>
+  <meta name="description" content="安琪儿，上海理工大学会计专硕在读，本科金融科技。4 段实习覆盖产品运营、AI 产品、市场分析与资产评估，懂财税业务规则，能用 SQL 与 Power BI 做分析，能独立搭建 Agent 与评测集。" />
   <meta name="theme-color" content="#f2f2ee" />
-  <meta property="og:title" content="安琪儿 | 产品运营 · AI 产品" />
-  <meta property="og:description" content="会计专硕在读，本科金融科技。产品运营与 AI 产品方向求职。" />
+  <meta property="og:title" content="安琪儿 | 财税业务 · 数据分析 · AI 落地" />
+  <meta property="og:description" content="会计专硕在读，本科金融科技。业务、数据、AI 三条线都有实习与项目实证，求职中。" />
   <meta property="og:type" content="profile" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -189,6 +189,7 @@
     .exp-body { padding: 30px 34px; border-radius: 18px; transition: .4s; display: flex; gap: 22px; align-items: flex-start; }
     .exp-body:hover { border-color: rgba(92,123,136,.28); transform: translateX(6px); box-shadow: 0 12px 36px rgba(52,66,72,.1); }
     .ill-main { flex: 1; min-width: 0; }
+    .ill-wrap { display: flex; gap: 22px; align-items: flex-start; }
     .card-ill {
       width: 112px; height: 112px; flex-shrink: 0; border-radius: 16px;
       background: rgba(92,123,136,.06); border: 1px solid var(--glass-border);
@@ -349,7 +350,10 @@
       .stat-num { font-size: 1.5rem; }
       .timeline { padding-left: 30px; }
       .exp::before { left: -30px; width: 13px; height: 13px; }
-      .exp-body { padding: 22px 20px; border-radius: 14px; }
+      .exp-body { padding: 22px 20px; border-radius: 14px; gap: 14px; }
+      .ill-wrap { gap: 14px; }
+      .card-ill { width: 74px; height: 74px; border-radius: 12px; padding: 8px; }
+      .proj-ill { width: 68px; height: 68px; }
       .exp-body:hover { transform: none; }
       .exp-head { flex-direction: column; gap: 4px; }
       .exp-name { font-size: 1rem; } .exp-date { font-size: .68rem; }
@@ -444,7 +448,7 @@
         <div class="avatar-fallback">安</div>
         <img class="avatar" src="photo.jpg" alt="安琪儿的个人照片" onerror="this.style.display='none'" />
       </div>
-      <div class="hero-badge glass"><span class="dot"></span>产品运营 / AI 产品 / 数据分析 · 求职中</div>
+      <div class="hero-badge glass"><span class="dot"></span>财税业务 / 数据分析 / AI 落地 · 求职中</div>
       <h1 class="hero-name">安琪儿<span class="accent">.</span></h1>
       <p class="hero-title"><span id="typewriter"></span><span class="cursor"></span></p>
       <div class="hero-meta">
@@ -462,8 +466,8 @@
         </div>
       </div>
       <div class="hero-tags">
-        <span class="hero-tag">指标归因</span><span class="hero-tag">SQL</span><span class="hero-tag">AB 实验</span>
-        <span class="hero-tag">Prompt 设计</span><span class="hero-tag">RAG 部署</span><span class="hero-tag">Agent 工作流</span>
+        <span class="hero-tag">SQL</span><span class="hero-tag">Power BI</span><span class="hero-tag">财税业务</span>
+        <span class="hero-tag">AB 实验</span><span class="hero-tag">RAG 部署</span><span class="hero-tag">Agent 工作流</span>
       </div>
       <div class="hero-scroll">
         <div class="scroll-line"></div>
@@ -591,6 +595,8 @@
       </div>
       <div class="projects">
         <div class="proj glass tilt reveal">
+          <div class="ill-wrap">
+          <div class="ill-main">
           <div class="proj-top">
             <span class="proj-no">PROJECT / 01</span>
             <span class="proj-meta">
@@ -605,9 +611,14 @@
             <li><strong>自动化跑批与迭代：</strong>用脚本按题库批量调用 Agent，记录每轮输入输出、命中知识片段、耗时与 token，一次全量约 40 分钟，自动生成通过率报表与失败清单；按知识缺失、召回未命中、提示词约束不足、拒答过度四类归因迭代。</li>
           </ul>
           <div class="proj-result">▸ 全量通过率由 <strong>68% 提升至 89%</strong>，拒答准确率由 <strong>72% 提升至 95%</strong></div>
+          </div>
+          <img class="card-ill proj-ill" src="proj-agent.png" alt="知识库检索与评测清单场景插画" loading="lazy" />
+          </div>
         </div>
 
         <div class="proj glass tilt reveal">
+          <div class="ill-wrap">
+          <div class="ill-main">
           <div class="proj-top">
             <span class="proj-no">PROJECT / 02</span>
             <span class="proj-meta">
@@ -622,9 +633,14 @@
             <li><strong>商业方案与路演：</strong>整合 <strong>30+ 合作商资源</strong>，撰写 <strong>3.6 万字商业计划书</strong>并完成路演答辩。</li>
           </ul>
           <div class="proj-result">▸ <strong>获「互联网+」大学生创新创业大赛一等奖（前 5%）</strong></div>
+          </div>
+          <img class="card-ill proj-ill" src="proj-move.png" alt="搬家场景与产品原型线框插画" loading="lazy" />
+          </div>
         </div>
 
         <div class="proj glass tilt reveal">
+          <div class="ill-wrap">
+          <div class="ill-main">
           <div class="proj-top">
             <span class="proj-no">PROJECT / 03</span>
             <span class="proj-meta">
@@ -639,6 +655,9 @@
             <li><strong>资源整合与路演：</strong>整合银行与科技公司资源完成方案设计，并主导路演答辩。</li>
           </ul>
           <div class="proj-result">▸ <strong>获工商银行杯全国大学生金融科技创新大赛特等奖（前 5%）</strong></div>
+          </div>
+          <img class="card-ill proj-ill" src="proj-risk.png" alt="风控流程与信用评分防护场景插画" loading="lazy" />
+          </div>
         </div>
       </div>
     </section>
@@ -702,20 +721,20 @@
           </div>
         </div>
         <div class="skill glass reveal">
-          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
-          <h3 class="skill-title">产品能力</h3>
-          <div class="skill-tags">
-            <span class="skill-tag">需求调研</span><span class="skill-tag">用户画像</span><span class="skill-tag">流程梳理</span>
-            <span class="skill-tag">PRD</span><span class="skill-tag">Axure</span><span class="skill-tag">跨部门协作</span>
-          </div>
-        </div>
-        <div class="skill glass reveal">
           <div class="skill-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M5 6h14M5 12h14M5 18h14"/></svg></div>
           <h3 class="skill-title">财务业务</h3>
           <div class="skill-tags">
             <span class="skill-tag">费用报销</span><span class="skill-tag">发票查验</span><span class="skill-tag">开票红冲</span>
             <span class="skill-tag">纳税申报</span><span class="skill-tag">应收应付对账</span>
             <span class="skill-tag">核算 / 资金 / FP&A 基础</span><span class="skill-tag">了解 SAP / 金蝶</span>
+          </div>
+        </div>
+        <div class="skill glass reveal">
+          <div class="skill-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+          <h3 class="skill-title">产品能力</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">需求调研</span><span class="skill-tag">用户画像</span><span class="skill-tag">流程梳理</span>
+            <span class="skill-tag">PRD</span><span class="skill-tag">Axure</span><span class="skill-tag">跨部门协作</span>
           </div>
         </div>
         <div class="skill glass reveal lang">
@@ -910,8 +929,8 @@
 
     /* ===== 打字机 ===== */
     const phrases = [
-      '把用户反馈写成 PRD 推上线，再用指标复核效果，是四段实习共同的工作方式。',
-      '得物推动 12 个需求上线，云砺参与财税客服智能体从 0 搭建，业余独立完成 Coze 财税问答 Agent。'
+      '懂财税业务规则，能用 SQL 和 Power BI 把数据跑成结论，也能从 0 搭 Agent 并跑评测。',
+      '四段实习覆盖产品运营、AI 产品、市场分析与资产评估，业务、数据、工具都实际上手过。'
     ];
     const typeEl = document.getElementById('typewriter');
     let pi = 0, ci = 0, deleting = false;
