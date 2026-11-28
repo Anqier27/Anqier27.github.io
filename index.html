@@ -146,6 +146,7 @@
       font-size: clamp(.95rem, 2vw, 1.1rem); font-weight: 300; color: var(--text-2);
       width: 100%; max-width: 660px; min-height: 1.9em; margin-bottom: 40px; padding: 0 26px;
     }
+    .hero-title .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--brand); vertical-align: -.15em; margin-left: 2px; animation: blink 1s infinite; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin-bottom: 36px; }
     .hero-meta-item { display: flex; align-items: center; gap: 9px; font-size: .82rem; color: var(--text-3); }
     .hero-meta-item svg { width: 16px; height: 16px; stroke: var(--brand); stroke-width: 1.5; fill: none; flex-shrink: 0; }
@@ -163,6 +164,12 @@
     .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
     .about-text { display: flex; flex-direction: column; gap: 18px; font-size: .94rem; color: var(--text-2); line-height: 1.95; }
     .about-text strong { color: var(--ink); font-weight: 600; }
+    .about-text p { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .about-text.visible p { opacity: 1; transform: none; }
+    .about-text.visible p:nth-child(2) { transition-delay: .15s; }
+    .about-text.visible p:nth-child(3) { transition-delay: .3s; }
+    .about-text.visible p:nth-child(4) { transition-delay: .45s; }
+    .about-text.visible p:nth-child(5) { transition-delay: .6s; }
     .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .bento-card { position: relative; overflow: hidden; border-radius: 18px; padding: 30px 26px; transition: .4s; }
     .bento-card::after { content: ''; position: absolute; top: -40%; right: -40%; width: 80%; height: 80%; background: radial-gradient(circle, rgba(176,191,178,.16), transparent 70%); pointer-events: none; }
@@ -395,6 +402,7 @@
       body { background: #fff; color: #111; }
       section { padding: 24px 0; break-inside: avoid; }
       .reveal { opacity: 1; transform: none; }
+      .about-text p { opacity: 1; transform: none; transition: none; }
       main { max-width: 100%; padding: 0 24px; }
       .hero { min-height: auto; padding-top: 24px; }
       .glass { background: #fff; border-color: #ddd; backdrop-filter: none; box-shadow: none; }
@@ -444,7 +452,7 @@
       </div>
       <div class="hero-badge glass"><span class="dot"></span>业务运营 / 产品运营 · 数据分析 · AI 应用｜2028 届</div>
       <h1 class="hero-name">安琪儿<span class="accent">.</span></h1>
-      <p class="hero-title">C端（得物）12 个需求上线、B端（云砺）AI 客服独立接待率提升、蔚来3 项竞品结论被采纳。</p>
+      <p class="hero-title"><span id="typewriter">C端（得物）12 个需求上线、B端（云砺）AI 客服独立接待率提升、蔚来3 项竞品结论被采纳。</span><span class="cursor"></span></p>
       <div class="hero-meta">
         <div class="hero-meta-item">
           <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -898,7 +906,22 @@
       });
     }
 
-    /* ===== 首屏单句静态显示，无光标 ===== */
+    /* ===== 首屏单句打字机：打一遍停，打完光标移除 ===== */
+    (function () {
+      const typeEl = document.getElementById('typewriter');
+      const cursorEl = document.querySelector('.hero-title .cursor');
+      if (!typeEl) return;
+      const phrase = typeEl.textContent;
+      typeEl.textContent = '';
+      let ci = 0;
+      function typeOnce() {
+        ci += 1;
+        typeEl.textContent = phrase.slice(0, ci);
+        if (ci < phrase.length) setTimeout(typeOnce, 75);
+        else if (cursorEl) cursorEl.remove();
+      }
+      setTimeout(typeOnce, 400);
+    })();
   </script>
 </body>
 </html>
