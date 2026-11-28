@@ -186,18 +186,8 @@
       border-radius: 50%; background: var(--bg); border: 1px solid var(--brand);
       box-shadow: 0 0 0 4px rgba(92,123,136,.10), 0 0 14px rgba(92,123,136,.28);
     }
-    .exp-body { padding: 30px 34px; border-radius: 18px; transition: .4s; display: flex; gap: 22px; align-items: flex-start; }
+    .exp-body { padding: 30px 34px; border-radius: 18px; transition: .4s; }
     .exp-body:hover { border-color: rgba(92,123,136,.28); transform: translateX(6px); box-shadow: 0 12px 36px rgba(52,66,72,.1); }
-    .ill-main { flex: 1; min-width: 0; }
-    .ill-wrap { display: flex; gap: 22px; align-items: flex-start; }
-    .card-ill {
-      width: 112px; height: 112px; flex-shrink: 0; border-radius: 16px;
-      background: rgba(92,123,136,.06); border: 1px solid var(--glass-border);
-      padding: 12px; object-fit: contain; display: block; align-self: center;
-      transition: .4s;
-    }
-    .exp-body:hover .card-ill, .proj:hover .card-ill { transform: scale(1.04); border-color: rgba(92,123,136,.28); }
-    .proj-ill { width: 104px; height: 104px; }
     .exp-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
     .exp-name { font-size: 1.1rem; font-weight: 600; }
     .exp-date { font-family: var(--mono); font-size: .72rem; color: var(--text-3); letter-spacing: 1px; white-space: nowrap; }
@@ -350,10 +340,7 @@
       .stat-num { font-size: 1.5rem; }
       .timeline { padding-left: 30px; }
       .exp::before { left: -30px; width: 13px; height: 13px; }
-      .exp-body { padding: 22px 20px; border-radius: 14px; gap: 14px; }
-      .ill-wrap { gap: 14px; }
-      .card-ill { width: 74px; height: 74px; border-radius: 12px; padding: 8px; }
-      .proj-ill { width: 68px; height: 68px; }
+      .exp-body { padding: 22px 20px; border-radius: 14px; }
       .exp-body:hover { transform: none; }
       .exp-head { flex-direction: column; gap: 4px; }
       .exp-name { font-size: 1rem; } .exp-date { font-size: .68rem; }
@@ -575,7 +562,6 @@
       <div class="timeline">
         <div class="exp reveal">
           <div class="exp-body glass">
-            <div class="ill-main">
             <div class="exp-head">
               <h3 class="exp-name">得物 App（上海识装信息科技有限公司）</h3>
               <span class="exp-date">2026.07 - 2026.10</span>
@@ -585,13 +571,10 @@
               <li><strong>需求全流程与机制沉淀：</strong>从 0 搭建需求池，跑通「收集—价值判断—PRD—排期—验收」全流程，推动 <strong>12 个需求上线</strong>，平均流转周期由 14 天缩短至 9 天（<strong>-36%</strong>）；沉淀 <strong>2 份 SOP</strong> 与答疑文档，成为新人上手与跨团队对接的标准材料。</li>
               <li><strong>数据监控与实验评估：</strong>维护首页核心模块日/周指标看板，输出周报与专项复盘 <strong>16 份</strong>，完成 <strong>20+ 次指标异动归因</strong>；参与 3 组 AB 实验设计与评估，榜单改版实验组 <strong>CTR 提升 11%</strong> 并推动全量，频道回访率提升 8%。</li>
             </ul>
-            </div>
-            <img class="card-ill" src="exp-dewu.png" alt="电商首页与需求流转场景插画" loading="lazy" />
           </div>
         </div>
         <div class="exp reveal">
           <div class="exp-body glass">
-            <div class="ill-main">
             <div class="exp-head">
               <h3 class="exp-name">上海云砺信息科技（票易通）</h3>
               <span class="exp-date">2025.04 - 2025.06</span>
@@ -602,13 +585,10 @@
               <li><strong>产品数据监测与迭代：</strong>按「检索—提示词—工具—路由」<strong>四层定位 badcase 根因</strong>，针对性调整 chunk/topK、prompt、tool schema 与路由规则；沉淀发票开具、红冲等业务规则，转化为智能体的判断逻辑。</li>
               <li><strong>数据监测：</strong>搭建核心指标日/周监测与 <strong>Power BI 周报</strong>，定位咨询量波动与准确率下降的根因，为迭代提供数据依据。</li>
             </ul>
-            </div>
-            <img class="card-ill" src="exp-yunli.png" alt="客服智能体对话与知识库场景插画" loading="lazy" />
           </div>
         </div>
         <div class="exp reveal">
           <div class="exp-body glass">
-            <div class="ill-main">
             <div class="exp-head">
               <h3 class="exp-name">NIO 蔚来（乐道 ONVO）</h3>
               <span class="exp-date">2024.12 - 2025.03</span>
@@ -618,13 +598,10 @@
               <li><strong>市场与竞品洞察：</strong>追踪 Model Y、理想 L6、问界 M7 等 <strong>5 款核心竞品</strong>，建立定价、配置、销量、营销动作的周度对比机制，输出竞品报告 <strong>8 份</strong>；L90 上市前预研中 <strong>3 项结论被纳入营销与增长策略</strong>。</li>
               <li><strong>数据分析与增长归因：</strong>产出增长策略分析与专题复盘 <strong>6 份</strong>，推动 3 项优化落地；沉淀检索与归纳类提示词模板，竞品调研与报告初稿产出效率提升约 <strong>30%</strong>。</li>
             </ul>
-            </div>
-            <img class="card-ill" src="exp-nio.png" alt="竞品车型对比与雷达分析场景插画" loading="lazy" />
           </div>
         </div>
         <div class="exp reveal">
           <div class="exp-body glass">
-            <div class="ill-main">
             <div class="exp-head">
               <h3 class="exp-name">上海东洲资产评估</h3>
               <span class="exp-date">2024.09 - 2024.12</span>
@@ -633,8 +610,6 @@
             <ul class="exp-details">
               <li><strong>财务数据处理与报告模板化：</strong>处理 <strong>30+ 家企业</strong>财务原始数据，用 Excel 完成校验、清洗、合并与异常值排查，统一科目口径支撑估值测算；产出 <strong>3 套标准化报告模板</strong>并被组内复用。</li>
             </ul>
-            </div>
-            <img class="card-ill" src="exp-dongzhou.png" alt="财务报表与数据统计场景插画" loading="lazy" />
           </div>
         </div>
       </div>
@@ -649,8 +624,6 @@
       </div>
       <div class="projects">
         <div class="proj glass tilt reveal">
-          <div class="ill-wrap">
-          <div class="ill-main">
           <div class="proj-top">
             <span class="proj-no">PROJECT / 01</span>
             <span class="proj-meta">
@@ -665,14 +638,9 @@
             <li><strong>自动化跑批与迭代：</strong>用脚本按题库批量调用 Agent，记录每轮输入输出、命中知识片段、耗时与 token，一次全量约 40 分钟，自动生成通过率报表与失败清单；按知识缺失、召回未命中、提示词约束不足、拒答过度四类归因迭代。</li>
           </ul>
           <div class="proj-result">▸ 全量通过率由 <strong>68% 提升至 89%</strong>，拒答准确率由 <strong>72% 提升至 95%</strong></div>
-          </div>
-          <img class="card-ill proj-ill" src="proj-agent.png" alt="知识库检索与评测清单场景插画" loading="lazy" />
-          </div>
         </div>
 
         <div class="proj glass tilt reveal">
-          <div class="ill-wrap">
-          <div class="ill-main">
           <div class="proj-top">
             <span class="proj-no">PROJECT / 02</span>
             <span class="proj-meta">
@@ -687,14 +655,9 @@
             <li><strong>商业方案与路演：</strong>整合 <strong>30+ 合作商资源</strong>，撰写 <strong>3.6 万字商业计划书</strong>并完成路演答辩。</li>
           </ul>
           <div class="proj-result">▸ <strong>获「互联网+」大学生创新创业大赛一等奖（前 5%）</strong></div>
-          </div>
-          <img class="card-ill proj-ill" src="proj-move.png" alt="搬家场景与产品原型线框插画" loading="lazy" />
-          </div>
         </div>
 
         <div class="proj glass tilt reveal">
-          <div class="ill-wrap">
-          <div class="ill-main">
           <div class="proj-top">
             <span class="proj-no">PROJECT / 03</span>
             <span class="proj-meta">
@@ -709,9 +672,6 @@
             <li><strong>资源整合与路演：</strong>整合银行与科技公司资源完成方案设计，并主导路演答辩。</li>
           </ul>
           <div class="proj-result">▸ <strong>获工商银行杯全国大学生金融科技创新大赛特等奖（前 5%）</strong></div>
-          </div>
-          <img class="card-ill proj-ill" src="proj-risk.png" alt="风控流程与信用评分防护场景插画" loading="lazy" />
-          </div>
         </div>
       </div>
     </section>
