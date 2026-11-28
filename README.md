@@ -1,5 +1,7 @@
 # 个人主页 · 上线到 GitHub Pages
 
+**已上线：https://anqier27.github.io** （仓库 `Anqier27/Anqier27.github.io`，main 分支自动部署，改完文件提交后约 1 分钟生效）
+
 这套页面是一个单文件静态站，`index.html` 里已经写好全部样式和动效，不需要 npm、不需要编译，上传到 GitHub 就能访问。
 
 ## 目录里有什么
